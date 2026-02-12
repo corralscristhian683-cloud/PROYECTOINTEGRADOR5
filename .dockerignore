@@ -1,0 +1,51 @@
+# Frontend (no necesario para el backend)
+src/
+node_modules/
+www/
+.angular/
+
+# Backend - archivos innecesarios
+backend/node_modules/
+backend/*.log
+backend/test-*.js
+backend/check-*.js
+backend/*.bat
+
+# Archivos de desarrollo
+.env
+.env.local
+.env.development
+.env.test
+backend/.env
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+*.log
+logs/
+
+# Git
+.git/
+.gitignore
+
+# Documentación
+*.md
+README.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos temporales
+*.tmp
+*.temp
+*~
+*.bak
+
+# Ionic específico
+ionic.config.json
+capacitor.config.ts
+angular.json
+tsconfig.json

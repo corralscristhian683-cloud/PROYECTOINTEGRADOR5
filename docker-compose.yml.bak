@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # Base de datos SQL Server
+  database:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: proyectoi-database
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=ProyectoI123!
+      - MSSQL_PID=Express
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - proyectoi-network
+    restart: unless-stopped
+
+  # Backend API
+  backend:
+    build: ./backend
+    container_name: proyectoi-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_SERVER=database
+      - DB_DATABASE=ProyectoI
+      - DB_USER=sa
+      - DB_PASSWORD=ProyectoI123!
+      - DB_PORT=1433
+      - JWT_SECRET=mi-jwt-secret-super-seguro-2024
+    depends_on:
+      - database
+    networks:
+      - proyectoi-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  sqlserver_data:
+
+networks:
+  proyectoi-network:
+    driver: bridge

@@ -1,0 +1,103 @@
+
+> ionic-app-base@0.0.0 build
+> ng build
+
+[33mÔØ»[39m Building...
+[32mÔ£ö[39m Building...
+[1mInitial chunk files[22m  [2m | [22m[1mNames[22m               [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mchunk-Z3FTPBF5.js[39m    [2m | [22m[2m-[22m                   [2m | [22m[36m487.86 kB[39m[2m | [22m              [36m118.43 kB[39m
+[32mchunk-JVTPOORY.js[39m    [2m | [22m[2m-[22m                   [2m | [22m [36m58.49 kB[39m[2m | [22m               [36m18.95 kB[39m
+[32mstyles-WZMBXDO2.css[39m  [2m | [22m[2mstyles[22m              [2m | [22m [36m49.77 kB[39m[2m | [22m                [36m5.78 kB[39m
+[32mpolyfills-TDCRLYKL.js[39m[2m | [22m[2mpolyfills[22m           [2m | [22m [36m34.65 kB[39m[2m | [22m               [36m11.33 kB[39m
+[32mchunk-37EISD34.js[39m    [2m | [22m[2m-[22m                   [2m | [22m [36m10.25 kB[39m[2m | [22m                [36m2.65 kB[39m
+[32mchunk-37YNQSJ2.js[39m    [2m | [22m[2m-[22m                   [2m | [22m  [36m9.52 kB[39m[2m | [22m                [36m3.56 kB[39m
+[32mchunk-M2X7KQLB.js[39m    [2m | [22m[2m-[22m                   [2m | [22m  [36m5.80 kB[39m[2m | [22m                [36m2.14 kB[39m
+[32mmain-JJ627IQ3.js[39m     [2m | [22m[2mmain[22m                [2m | [22m  [36m5.26 kB[39m[2m | [22m                [36m1.47 kB[39m
+[32mchunk-MKXY3ISB.js[39m    [2m | [22m[2m-[22m                   [2m | [22m  [36m2.16 kB[39m[2m | [22m              [36m811 bytes[39m
+[32mchunk-OZYWYLNK.js[39m    [2m | [22m[2m-[22m                   [2m | [22m  [36m1.32 kB[39m[2m | [22m              [36m588 bytes[39m
+[32mchunk-DVVH2KKN.js[39m    [2m | [22m[2m-[22m                   [2m | [22m  [36m1.02 kB[39m[2m | [22m                [36m1.02 kB[39m
+[32mchunk-CLDSZD2A.js[39m    [2m | [22m[2m-[22m                   [2m | [22m[36m973 bytes[39m[2m | [22m              [36m973 bytes[39m
+[32mchunk-HSF7IALM.js[39m    [2m | [22m[2m-[22m                   [2m | [22m[36m936 bytes[39m[2m | [22m              [36m936 bytes[39m
+[32mchunk-JHI3MBHO.js[39m    [2m | [22m[2m-[22m                   [2m | [22m[36m928 bytes[39m[2m | [22m              [36m928 bytes[39m
+[32mchunk-5PNY5LA3.js[39m    [2m | [22m[2m-[22m                   [2m | [22m[36m863 bytes[39m[2m | [22m              [36m863 bytes[39m
+[32mchunk-NV3QH4JK.js[39m    [2m | [22m[2m-[22m                   [2m | [22m[36m545 bytes[39m[2m | [22m              [36m545 bytes[39m
+[32mchunk-4WFVMWDK.js[39m    [2m | [22m[2m-[22m                   [2m | [22m[36m103 bytes[39m[2m | [22m              [36m103 bytes[39m
+[32mchunk-42C7ZIID.js[39m    [2m | [22m[2m-[22m                   [2m | [22m [36m99 bytes[39m[2m | [22m               [36m99 bytes[39m
+
+[1m [22m                    [2m | [22m[1mInitial total[22m       [2m | [22m[1m670.54 kB[22m[2m | [22m              [1m171.18 kB[22m
+
+[1mLazy chunk files[22m     [2m | [22m[1mNames[22m               [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mchunk-7JJBOUPZ.js[39m    [2m | [22m[2madmin-dashboard-page[22m[2m | [22m [36m54.13 kB[39m[2m | [22m                [36m9.20 kB[39m
+[32mchunk-DEXIBZOH.js[39m    [2m | [22m[2madmin-users-page[22m    [2m | [22m [36m24.99 kB[39m[2m | [22m                [36m5.14 kB[39m
+[32mchunk-MRIXDQ2I.js[39m    [2m | [22m[2m-[22m                   [2m | [22m [36m23.19 kB[39m[2m | [22m                [36m6.62 kB[39m
+[32mchunk-4VASRG2D.js[39m    [2m | [22m[2mschedule-page[22m       [2m | [22m [36m19.95 kB[39m[2m | [22m                [36m5.44 kB[39m
+[32mchunk-GIS4XLN4.js[39m    [2m | [22m[2mreservations-page[22m   [2m | [22m [36m18.27 kB[39m[2m | [22m                [36m4.38 kB[39m
+[32mchunk-R4SRZVHL.js[39m    [2m | [22m[2mprofile-page[22m        [2m | [22m [36m16.58 kB[39m[2m | [22m                [36m3.82 kB[39m
+[32mchunk-BENRH7U5.js[39m    [2m | [22m[2mpayments-page[22m       [2m | [22m [36m15.93 kB[39m[2m | [22m                [36m4.13 kB[39m
+[32mchunk-MOXP3GER.js[39m    [2m | [22m[2mhome-page[22m           [2m | [22m [36m13.68 kB[39m[2m | [22m                [36m3.76 kB[39m
+[32mchunk-25TONUBO.js[39m    [2m | [22m[2mregister-page[22m       [2m | [22m [36m13.35 kB[39m[2m | [22m                [36m3.56 kB[39m
+[32mchunk-6RDD3CEL.js[39m    [2m | [22m[2mlogin-page[22m          [2m | [22m [36m11.28 kB[39m[2m | [22m                [36m3.39 kB[39m
+[32mchunk-DQBOK6NB.js[39m    [2m | [22m[2minput-shims[22m         [2m | [22m  [36m5.27 kB[39m[2m | [22m                [36m2.02 kB[39m
+[32mchunk-OIVPV5WX.js[39m    [2m | [22m[2m-[22m                   [2m | [22m  [36m4.23 kB[39m[2m | [22m                [36m1.03 kB[39m
+[32mchunk-P7PUSGBY.js[39m    [2m | [22m[2mconfirmation-page[22m   [2m | [22m  [36m3.66 kB[39m[2m | [22m                [36m1.25 kB[39m
+[32mchunk-PMNXWIPF.js[39m    [2m | [22m[2mindex7[22m              [2m | [22m  [36m1.63 kB[39m[2m | [22m              [36m760 bytes[39m
+[32mchunk-FA25AEA4.js[39m    [2m | [22m[2mfocus-visible[22m       [2m | [22m[36m952 bytes[39m[2m | [22m              [36m952 bytes[39m
+[2m...and 7 more lazy chunks files. Use "--verbose" to show all the files.[22m
+
+Application bundle generation failed. [8.045 seconds] - 2026-02-02T22:44:35.997Z
+
+Ôû▓ [WARNING] The glob pattern import("./**/*.entry.js*") did not match any files [empty-glob]
+
+    node_modules/@stencil/core/internal/client/index.js:169:2:
+      169 Ôöé   `./${bundleId}.entry.js${BUILD5.hotModuleReplacement && hmrVers...
+          ÔòÁ   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+Ôû▓ [WARNING] src/app/login/login.page.scss exceeded maximum budget. Budget 2.00 kB was not met by 712 bytes with a total of 2.71 kB.
+
+
+Ôû▓ [WARNING] src/app/register/register.page.scss exceeded maximum budget. Budget 2.00 kB was not met by 1.38 kB with a total of 3.38 kB.
+
+
+Ôû▓ [WARNING] src/app/app.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 611 bytes with a total of 2.61 kB.
+
+
+Ôû▓ [WARNING] src/app/schedule/schedule.page.scss exceeded maximum budget. Budget 2.00 kB was not met by 2.84 kB with a total of 4.84 kB.
+
+
+Ôû▓ [WARNING] src/app/home/home.page.scss exceeded maximum budget. Budget 2.00 kB was not met by 3.37 kB with a total of 5.37 kB.
+
+
+Ôû▓ [WARNING] src/app/payments/payments.page.scss exceeded maximum budget. Budget 2.00 kB was not met by 4.10 kB with a total of 6.10 kB.
+
+
+Ôû▓ [WARNING] src/app/profile/profile.page.scss exceeded maximum budget. Budget 2.00 kB was not met by 1.95 kB with a total of 3.95 kB.
+
+
+Ôû▓ [WARNING] src/app/admin-users/admin-users.page.scss exceeded maximum budget. Budget 2.00 kB was not met by 5.03 kB with a total of 7.03 kB.
+
+
+Ôû▓ [WARNING] src/app/reservations/reservations.page.scss exceeded maximum budget. Budget 2.00 kB was not met by 5.33 kB with a total of 7.33 kB.
+
+
+Ôû▓ [WARNING] src/app/admin-dashboard/admin-dashboard.page.scss exceeded maximum budget. Budget 2.00 kB was not met by 14.59 kB with a total of 16.59 kB.
+
+
+X [ERROR] src/app/schedule/schedule.page.scss exceeded maximum budget. Budget 4.00 kB was not met by 841 bytes with a total of 4.84 kB.
+
+
+X [ERROR] src/app/home/home.page.scss exceeded maximum budget. Budget 4.00 kB was not met by 1.37 kB with a total of 5.37 kB.
+
+
+X [ERROR] src/app/payments/payments.page.scss exceeded maximum budget. Budget 4.00 kB was not met by 2.10 kB with a total of 6.10 kB.
+
+
+X [ERROR] src/app/admin-users/admin-users.page.scss exceeded maximum budget. Budget 4.00 kB was not met by 3.03 kB with a total of 7.03 kB.
+
+
+X [ERROR] src/app/reservations/reservations.page.scss exceeded maximum budget. Budget 4.00 kB was not met by 3.33 kB with a total of 7.33 kB.
+
+
+X [ERROR] src/app/admin-dashboard/admin-dashboard.page.scss exceeded maximum budget. Budget 4.00 kB was not met by 12.59 kB with a total of 16.59 kB.
+
+

@@ -1,0 +1,120 @@
+<ion-content [fullscreen]="true">
+  <div class="reservations-container">
+    <!-- Header -->
+    <div class="reservations-header">
+      <h1>Mis reservas</h1>
+      <p>Consulta el estado de tus servicios</p>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filters-section">
+      <label class="filter-label">
+        <ion-icon name="hourglass"></ion-icon>
+        Filtrar por estado
+      </label>
+      <div class="filter-buttons">
+        <button 
+          [class.active]="filterStatus === 'todas'"
+          (click)="setFilter('todas')"
+          class="filter-btn"
+        >
+          Todas
+        </button>
+        <button 
+          [class.active]="filterStatus === 'pendiente'"
+          (click)="setFilter('pendiente')"
+          class="filter-btn"
+        >
+          Pendientes
+        </button>
+        <button 
+          [class.active]="filterStatus === 'confirmada'"
+          (click)="setFilter('confirmada')"
+          class="filter-btn"
+        >
+          Confirmadas
+        </button>
+      </div>
+    </div>
+
+    <!-- Línea decorativa -->
+    <div class="divider"></div>
+
+    <!-- Reservas -->
+    <div class="reservations-list">
+      <div 
+        *ngIf="filteredReservations.length > 0; else noReservations"
+        class="reservations-grid"
+      >
+        <div 
+          *ngFor="let reservation of filteredReservations; let i = index"
+          class="reservation-card"
+          [ngClass]="'status-' + reservation.status"
+          (click)="navigateTo(reservation.id)"
+        >
+          <!-- Encabezado con estado -->
+          <div class="reservation-header">
+            <div class="user-info">
+              <h3>{{ reservation.userName }}</h3>
+              <p class="service-name">{{ reservation.service }}</p>
+            </div>
+            <span [ngClass]="'status-badge status-' + reservation.status">
+              <ion-icon [name]="getStatusIcon(reservation.status)"></ion-icon>
+              {{ reservation.status | uppercase }}
+            </span>
+          </div>
+
+          <!-- Detalles -->
+          <div class="reservation-details">
+            <div class="detail-item">
+              <ion-icon name="calendar"></ion-icon>
+              <span>{{ formatDate(reservation.date) }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="time"></ion-icon>
+              <span>{{ reservation.time }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="car"></ion-icon>
+              <span>{{ reservation.vehicle }}</span>
+            </div>
+          </div>
+
+          <!-- Monto -->
+          <div class="reservation-amount">
+            <span class="label">Monto</span>
+            <span class="amount">{{ reservation.amount }}</span>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noReservations>
+        <div class="no-reservations">
+          <ion-icon name="hourglass"></ion-icon>
+          <h3>No hay reservas</h3>
+          <p>No tienes reservas en esta categoría</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+
+  <!-- Menú inferior -->
+  <div class="footer-nav">
+    <button class="nav-item" (click)="navigateToHome()">
+      <ion-icon name="home"></ion-icon>
+      <span>Inicio</span>
+    </button>
+    <button class="nav-item active">
+      <ion-icon name="calendar"></ion-icon>
+      <span>Horarios</span>
+    </button>
+    <button class="nav-item">
+      <ion-icon name="document"></ion-icon>
+      <span>Pagos</span>
+    </button>
+    <button class="nav-item">
+      <ion-icon name="person-circle"></ion-icon>
+      <span>Perfil</span>
+    </button>
+  </div>
+</ion-content>

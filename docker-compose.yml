@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # Backend API (conecta al SQL Server local de tu máquina)
+  backend:
+    build: ./back
+    container_name: proyectoi-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_SERVER=host.docker.internal\CRISTHIANSERVER
+      - DB_DATABASE=ProyectoI
+      - DB_USER=sa
+      - DB_PASSWORD=12345678
+      - DB_PORT=1433
+      - DB_ENCRYPT=false
+      - DB_TRUST_SERVER_CERTIFICATE=true
+      - JWT_SECRET=proyectoi_jwt_secret_key_2024_super_secure
+      - conexion=${conexion:-http://localhost:3000}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - proyectoi-network
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Frontend Angular/Ionic
+  frontend:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    container_name: proyectoi-frontend
+    ports:
+      - "8100:80"
+    depends_on:
+      - backend
+    networks:
+      - proyectoi-network
+    restart: unless-stopped
+
+networks:
+  proyectoi-network:
+    driver: bridge

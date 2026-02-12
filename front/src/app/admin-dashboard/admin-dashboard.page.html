@@ -1,0 +1,336 @@
+<ion-content [fullscreen]="true">
+  <div class="admin-container">
+    <!-- Header del Admin -->
+    <div class="admin-header">
+      <div class="header-content">
+        <h1>Panel de Administrador</h1>
+        <div class="header-actions">
+          <button class="admin-users-btn" (click)="navigateToAdminUsers()">
+            <ion-icon name="people"></ion-icon>
+            <span>Administradores</span>
+          </button>
+          <button class="logout-btn" (click)="logout()">
+            <ion-icon name="log-out"></ion-icon>
+          </button>
+        </div>
+      </div>
+      <p>Gestiona reservas, pagos y administradores</p>
+    </div>
+
+    <!-- Alerta de Conexión del Backend -->
+    <div class="connection-alert" *ngIf="!backendConnected">
+      <div class="alert-content">
+        <ion-icon name="warning"></ion-icon>
+        <div class="alert-text">
+          <h3>Backend No Disponible</h3>
+          <p>{{ connectionError }}</p>
+          <p><strong>Para conectar:</strong> Ejecute "npm run dev" en la carpeta back</p>
+        </div>
+        <button class="retry-btn" (click)="checkBackendConnection()">
+          Reintentar
+        </button>
+      </div>
+    </div>
+
+    <!-- Estado de Conexión Exitosa -->
+    <div class="connection-success" *ngIf="backendConnected">
+      <div class="success-content">
+        <ion-icon name="checkmark-circle"></ion-icon>
+        <span>Backend conectado correctamente</span>
+      </div>
+    </div>
+
+    <!-- Sección de Usuarios -->
+    <div class="section" *ngIf="backendConnected">
+      <div class="section-header">
+        <h2>
+          <ion-icon name="people"></ion-icon>
+          Usuarios del Sistema
+        </h2>
+        <span class="count-badge">{{ allUsers.length }}</span>
+      </div>
+
+      <div class="users-grid" *ngIf="allUsers.length > 0; else noUsers">
+        <div *ngFor="let user of allUsers" class="user-card">
+          <div class="user-info">
+            <h3>{{ user.NombreCompleto }}</h3>
+            <p class="user-email">{{ user.CorreoElectronico }}</p>
+            <p class="user-role">{{ getUserRoleName(user.IdRol) }}</p>
+          </div>
+          <div class="user-status">
+            <span class="status-badge" [ngClass]="user.Activo ? 'active' : 'inactive'">
+              {{ user.Activo ? 'Activo' : 'Inactivo' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noUsers>
+        <div class="no-data">
+          <ion-icon name="people"></ion-icon>
+          <p>No hay usuarios registrados</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Reservas Pendientes de Confirmación -->
+    <div class="section">
+      <div class="section-header">
+        <h2>
+          <ion-icon name="warning"></ion-icon>
+          Reservas Pendientes
+        </h2>
+        <div class="header-actions">
+          <span class="count-badge" [ngClass]="{'urgent': pendingReservations.length > 0}">{{ pendingReservations.length
+            }}</span>
+          <button class="refresh-btn" (click)="refreshReservations()" title="Actualizar reservas">
+            <ion-icon name="refresh"></ion-icon>
+          </button>
+          <button class="view-all-btn" (click)="viewAllReservations()" title="Ver todas las reservas">
+            <ion-icon name="list"></ion-icon>
+          </button>
+          <button class="toggle-btn" (click)="toggleReservationsPanel()">
+            <ion-icon [name]="showReservationsPanel ? 'chevron-up' : 'chevron-down'"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Estado de conexión -->
+      <div class="connection-status-bar">
+        <div class="status-indicator" [ngClass]="backendConnected ? 'connected' : 'disconnected'">
+          <div class="status-dot"></div>
+          <span>{{ backendConnected ? 'Conectado a BD' : 'Modo local (Sin conexión)' }}</span>
+        </div>
+        <div class="data-source">
+          <span>Fuente: {{ backendConnected ? 'Base de Datos' : 'Almacenamiento Local' }}</span>
+        </div>
+      </div>
+
+      <!-- Botones de Debug (solo si backend conectado) -->
+      <div class="debug-section" *ngIf="backendConnected">
+        <div class="debug-buttons">
+          <button class="debug-btn" (click)="testCreateReservationInDB()" title="Probar creación de reserva en BD">
+            <ion-icon name="flask"></ion-icon>
+            Probar Reserva BD
+          </button>
+          <button class="debug-btn" (click)="createTestReservation()" title="Crear reserva de prueba local">
+            <ion-icon name="add-circle"></ion-icon>
+            Reserva Local
+          </button>
+        </div>
+      </div>
+
+      <div class="reservations-pending" *ngIf="showReservationsPanel">
+        <div *ngIf="pendingReservations.length > 0; else noPendingReservations">
+          <div *ngFor="let reserva of pendingReservations" class="reservation-card pending">
+            <div class="reservation-header">
+              <div class="user-info">
+                <h3>{{ reserva.NombreUsuario || reserva.userName || 'Usuario' }}</h3>
+                <p class="service-name">{{ reserva.NombreServicio || reserva.serviceName || 'Servicio' }}</p>
+                <p class="vehicle-name">
+                  <ion-icon name="car"></ion-icon>
+                  {{ reserva.NombreVehiculo || 'Vehículo' }}
+                </p>
+              </div>
+              <div class="reservation-details">
+                <div class="date-time">
+                  <div class="date">
+                    <ion-icon name="calendar"></ion-icon>
+                    {{ reserva.FechaReserva ? formatDisplayDate(reserva.FechaReserva) : 'Sin fecha' }}
+                  </div>
+                  <div class="time">
+                    <ion-icon name="time"></ion-icon>
+                    {{ formatTime(reserva.HoraReserva) || reserva.time }}
+                  </div>
+                </div>
+                <div class="price" *ngIf="reserva.Precio">
+                  <ion-icon name="cash"></ion-icon>
+                  ${{ formatPrice(reserva.Precio) }}
+                </div>
+              </div>
+            </div>
+
+            <div class="reservation-observations" *ngIf="reserva.Observaciones || reserva.observations">
+              <p><strong>Observaciones:</strong> {{ reserva.Observaciones || reserva.observations }}</p>
+            </div>
+
+            <div class="reservation-actions">
+              <button class="confirm-btn" (click)="confirmReservation(reserva)">
+                <ion-icon name="checkmark-circle"></ion-icon>
+                Aprobar y Crear Pago
+              </button>
+              <button class="reject-btn" (click)="rejectReservation(reserva)">
+                <ion-icon name="close-circle"></ion-icon>
+                Rechazar
+              </button>
+            </div>
+
+            <div class="reservation-meta">
+              <small>Creada: {{ reserva.FechaCreacion ? formatDisplayDate(reserva.FechaCreacion) : 'Sin fecha'
+                }}</small>
+              <small *ngIf="reserva.IdReserva">ID: {{ reserva.IdReserva }}</small>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noPendingReservations>
+          <div class="no-data">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            <h3>No hay reservas pendientes</h3>
+            <p>Todas las reservas han sido procesadas</p>
+            <button class="create-test-btn" (click)="createTestReservation()">
+              <ion-icon name="add"></ion-icon>
+              Crear Reserva de Prueba
+            </button>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Reservas de Hoy -->
+    <div class="section">
+      <div class="section-header">
+        <h2>
+          <ion-icon name="today"></ion-icon>
+          Reservas de Hoy
+        </h2>
+        <span class="count-badge">{{ todayReservations.length }}</span>
+      </div>
+
+      <div class="reservations-today" *ngIf="todayReservations.length > 0; else noReservationsToday">
+        <div *ngFor="let reservation of todayReservations" class="reservation-card">
+          <div class="reservation-header">
+            <div class="user-info">
+              <h3>{{ reservation.userName }}</h3>
+              <p>{{ reservation.serviceName }}</p>
+            </div>
+            <div class="time-info">
+              <ion-icon name="time"></ion-icon>
+              <span>{{ reservation.time }}</span>
+            </div>
+          </div>
+
+          <div class="reservation-details">
+            <div class="detail-item">
+              <ion-icon name="car"></ion-icon>
+              <span>{{ reservation.NombreVehiculo }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="cash"></ion-icon>
+              <span>{{ formatPrice(reservation.Precio || 0) }}</span>
+            </div>
+          </div>
+
+          <div class="observations" *ngIf="reservation.observations">
+            <strong>Observaciones:</strong> {{ reservation.observations }}
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noReservationsToday>
+        <div class="no-data">
+          <ion-icon name="calendar"></ion-icon>
+          <p>No hay reservas para hoy</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Calendario de Reservas -->
+    <div class="section">
+      <div class="section-header">
+        <h2>
+          <ion-icon name="calendar"></ion-icon>
+          Calendario de Reservas
+        </h2>
+      </div>
+
+      <div class="calendar-container">
+        <!-- Header del calendario -->
+        <div class="calendar-header">
+          <button class="nav-btn" (click)="previousMonth()">
+            <ion-icon name="chevron-back"></ion-icon>
+          </button>
+          <h3>{{ currentMonth }} {{ currentYear }}</h3>
+          <button class="nav-btn" (click)="nextMonth()">
+            <ion-icon name="chevron-forward"></ion-icon>
+          </button>
+        </div>
+
+        <!-- Días de la semana -->
+        <div class="calendar-weekdays">
+          <div class="weekday">Dom</div>
+          <div class="weekday">Lun</div>
+          <div class="weekday">Mar</div>
+          <div class="weekday">Mié</div>
+          <div class="weekday">Jue</div>
+          <div class="weekday">Vie</div>
+          <div class="weekday">Sáb</div>
+        </div>
+
+        <!-- Días del calendario -->
+        <div class="calendar-days">
+          <div *ngFor="let day of calendarDays" class="calendar-day" [ngClass]="{
+              'other-month': !day.isCurrentMonth,
+              'today': day.isToday,
+              'has-reservations': day.hasReservations
+            }" (click)="selectDate(day)">
+            <span class="day-number">{{ day.day }}</span>
+            <span class="reservations-indicator" *ngIf="day.hasReservations">
+              {{ day.reservationsCount }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagos Pendientes -->
+    <div class="section">
+      <div class="section-header">
+        <h2>
+          <ion-icon name="card"></ion-icon>
+          Pagos Pendientes
+        </h2>
+        <span class="count-badge">{{ pendingPayments.length }}</span>
+      </div>
+
+      <div class="payments-pending" *ngIf="pendingPayments.length > 0; else noPaymentsPending">
+        <div *ngFor="let payment of pendingPayments" class="payment-card">
+          <div class="payment-header">
+            <div class="user-info">
+              <h3>{{ payment.NombreUsuario }}</h3>
+              <p>{{ payment.NombreServicio }}</p>
+            </div>
+            <div class="amount-info">
+              <span class="amount">{{ formatPrice(payment.Monto) }}</span>
+            </div>
+          </div>
+
+          <div class="payment-details">
+            <div class="detail-item">
+              <ion-icon name="calendar"></ion-icon>
+              <span>{{ payment.FechaReserva ? formatDisplayDate(payment.FechaReserva) : 'Sin fecha' }}</span>
+            </div>
+          </div>
+
+          <div class="payment-actions">
+            <button class="btn-approve" (click)="approvePayment(payment)">
+              <ion-icon name="checkmark-circle"></ion-icon>
+              Aprobar
+            </button>
+            <button class="btn-reject" (click)="rejectPayment(payment)">
+              <ion-icon name="close-circle"></ion-icon>
+              Rechazar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noPaymentsPending>
+        <div class="no-data">
+          <ion-icon name="card"></ion-icon>
+          <p>No hay pagos pendientes</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</ion-content>

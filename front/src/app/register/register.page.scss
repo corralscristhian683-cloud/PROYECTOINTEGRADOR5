@@ -1,0 +1,261 @@
+.register-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.register-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  
+  .btn-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    ion-icon {
+      font-size: 16px;
+    }
+  }
+  
+  .icon-circle {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    
+    ion-icon {
+      font-size: 28px;
+      color: white;
+    }
+  }
+}
+
+.register-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  margin: 20px 0 10px 0;
+}
+
+.page-subtitle {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  margin-bottom: 30px;
+  line-height: 1.4;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  
+  label {
+    display: block;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 0 16px;
+  transition: all 0.3s ease;
+  
+  &:focus-within {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+  }
+  
+  ion-icon {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 18px;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  
+  ion-input {
+    flex: 1;
+    --color: white;
+    --placeholder-color: rgba(255, 255, 255, 0.6);
+    --padding-start: 0;
+    --padding-end: 0;
+    font-size: 16px;
+    height: 50px;
+  }
+  
+  .toggle-password {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    padding: 8px;
+    margin-left: 8px;
+    border-radius: 4px;
+    transition: color 0.3s ease;
+    
+    &:hover {
+      color: white;
+    }
+    
+    ion-icon {
+      font-size: 18px;
+      margin: 0;
+    }
+  }
+}
+
+.btn-register {
+  width: 100%;
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 30px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  
+  a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 480px) {
+  .register-container {
+    padding: 15px;
+  }
+  
+  .page-title {
+    font-size: 24px;
+  }
+  
+  .page-subtitle {
+    font-size: 14px;
+  }
+  
+  .input-wrapper {
+    padding: 0 12px;
+    
+    ion-input {
+      font-size: 14px;
+      height: 45px;
+    }
+  }
+  
+  .btn-register {
+    padding: 14px;
+    font-size: 14px;
+  }
+}
+
+// Estilos para campos requeridos
+.form-group label::after {
+  content: "";
+}
+
+.form-group:has([required]) label::after {
+  content: " *";
+  color: #ff6b6b;
+}
+
+// Animaciones
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.register-content {
+  animation: slideInUp 0.6s ease-out;
+}
+
+// Estados de validación
+.input-wrapper.ng-invalid.ng-touched {
+  border-color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.input-wrapper.ng-valid.ng-touched {
+  border-color: #28a745;
+  background: rgba(40, 167, 69, 0.1);
+}

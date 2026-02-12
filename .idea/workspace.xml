@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="NONE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="907cf418-9cf8-47f7-afee-dd38471ac70d" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../Cristhianapp/.vscode/settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Cristhianapp/.vscode/settings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Cristhianapp/src/app/login/login.page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Cristhianapp/src/app/login/login.page.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/.vscode/extensions.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/.vscode/extensions.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/angular.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/angular.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/app.routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/models/user.model.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/models/user.model.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/pages/agendar-servicio/agendar-servicio.page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/pages/agendar-servicio/agendar-servicio.page.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/pages/booking/booking.page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/pages/booking/booking.page.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/pages/home/home.page.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/pages/home/home.page.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/pages/home/home.page.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/pages/home/home.page.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/pages/home/home.page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/pages/home/home.page.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/pages/login/login.page.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/pages/login/login.page.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/pages/login/login.page.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/pages/login/login.page.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/pages/login/login.page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/pages/login/login.page.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/pages/register/register.page.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/pages/register/register.page.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/pages/register/register.page.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/pages/register/register.page.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/pages/register/register.page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/pages/register/register.page.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/services/auth.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/services/auth.service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/app/services/booking.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/app/services/booking.service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/global.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/global.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/main.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/main.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Proyecto/src/theme/variables.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../Proyecto/src/theme/variables.scss" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 1
+}]]></component>
+  <component name="ProjectId" id="398kLfPulTPyStHpHbH6Ke1VnqR" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "main"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="907cf418-9cf8-47f7-afee-dd38471ac70d" name="Changes" comment="" />
+      <created>1770085033238</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1770085033238</updated>
+    </task>
+    <servers />
+  </component>
+</project>

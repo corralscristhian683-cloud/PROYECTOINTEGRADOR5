@@ -1,0 +1,96 @@
+<ion-content [fullscreen]="true">
+  <div class="payments-container">
+    <!-- Header -->
+    <div class="payments-header">
+      <h1>Mis pagos</h1>
+      <p>Consulta el historial de pagos</p>
+    </div>
+
+    <!-- Total Pagado -->
+    <div class="total-card">
+      <div class="total-content">
+        <div class="total-icon">
+          <ion-icon name="card"></ion-icon>
+        </div>
+        <div class="total-info">
+          <span class="total-label">$ Total pagado</span>
+          <h2 class="total-amount">{{ totalPaid }}</h2>
+          <p class="total-count">{{ paymentCount }} pagos registrados</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Historial de pagos -->
+    <div class="payments-section">
+      <div class="section-header">
+        <h3 class="section-title">Historial de pagos</h3>
+        <button class="refresh-btn" (click)="refreshPayments()" title="Actualizar pagos">
+          <ion-icon name="refresh"></ion-icon>
+        </button>
+      </div>
+
+      <div class="payments-list">
+        <!-- Loading indicator -->
+        <div class="loading-indicator" *ngIf="isLoading">
+          <ion-icon name="refresh" class="spinning"></ion-icon>
+          <span>Cargando pagos...</span>
+        </div>
+
+        <!-- Connection status -->
+        <div class="connection-status" [ngClass]="backendConnected ? 'connected' : 'disconnected'">
+          <ion-icon [name]="backendConnected ? 'checkmark-circle' : 'warning'"></ion-icon>
+          <span>{{ backendConnected ? 'Conectado a la base de datos' : 'Sin conexión - Datos locales' }}</span>
+        </div>
+
+        <div 
+          *ngFor="let payment of allPayments; let i = index"
+          class="payment-card"
+          [ngClass]="'status-' + (payment.Estado || 'pendiente')"
+        >
+          <!-- Encabezado con estado -->
+          <div class="payment-header">
+            <div class="user-info">
+              <h3>{{ payment.NombreUsuario || 'Usuario' }}</h3>
+              <p class="service-name">{{ payment.NombreServicio || 'Servicio' }}</p>
+            </div>
+            <span [ngClass]="'status-badge status-' + (payment.Estado || 'pendiente')">
+              <ion-icon [name]="getStatusIcon(payment.Estado || 'pendiente')"></ion-icon>
+              {{ (payment.Estado || 'pendiente') | uppercase }}
+            </span>
+          </div>
+
+          <!-- Detalles de pago -->
+          <div class="payment-details">
+            <div class="detail-item">
+              <ion-icon name="calendar"></ion-icon>
+              <span>{{ payment.FechaReserva ? formatDate(payment.FechaReserva) : 'N/A' }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="card"></ion-icon>
+              <span>{{ payment.MetodoPago || 'N/A' }}</span>
+            </div>
+          </div>
+
+          <!-- Monto -->
+          <div class="payment-amount">
+            <span class="label">Monto</span>
+            <span class="amount">{{ payment.Monto | currency }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer con navegación -->
+  <div class="footer-nav">
+    <button 
+      *ngFor="let navItem of navItems"
+      [class.active]="navItem.active"
+      (click)="navigateTo(navItem)"
+      class="nav-item"
+    >
+      <ion-icon [name]="navItem.icon"></ion-icon>
+      <span>{{ navItem.label }}</span>
+    </button>
+  </div>
+</ion-content>

@@ -1,0 +1,124 @@
+<ion-content [fullscreen]="true">
+  <div class="schedule-container">
+    <!-- Header con botón atrás -->
+    <div class="schedule-header">
+      <button class="btn-back" (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+        <span>Volver</span>
+      </button>
+      <h1>Agendar servicio</h1>
+    </div>
+
+    <!-- Contenido del formulario -->
+    <form class="schedule-form" (ngSubmit)="confirmCita()">
+      <!-- Seleccionar Servicio -->
+      <div class="form-section">
+        <label class="section-label">
+          <ion-icon name="car"></ion-icon>
+          Selecciona el servicio
+        </label>
+        <select [(ngModel)]="selectedService" name="service" class="form-select">
+          <option value="">Elige un servicio</option>
+          <option *ngFor="let service of services" [value]="service.id">
+            {{ service.name }} - {{ service.price }}
+          </option>
+        </select>
+        <div *ngIf="selectedService" class="service-price">
+          Precio: <span>{{ getServicePrice() }}</span>
+        </div>
+      </div>
+
+      <!-- Seleccionar Fecha -->
+      <div class="form-section">
+        <label class="section-label">
+          <ion-icon name="calendar"></ion-icon>
+          Fecha (DD/MM/YYYY)
+        </label>
+        <input 
+          type="date" 
+          [(ngModel)]="selectedDate" 
+          name="date"
+          class="form-input"
+          [min]="minDate"
+        >
+        <small class="date-hint" *ngIf="selectedDate">
+          Seleccionado: {{ selectedDate | date:'dd/MM/yyyy' }}
+        </small>
+      </div>
+
+      <!-- Seleccionar Hora -->
+      <div class="form-section">
+        <label class="section-label">
+          <ion-icon name="time"></ion-icon>
+          Hora
+        </label>
+        <select [(ngModel)]="selectedTime" name="time" class="form-select">
+          <option value="">Selecciona una hora</option>
+          <option *ngFor="let timeSlot of times" [value]="timeSlot">
+            {{ timeSlot }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Seleccionar Vehículo -->
+      <div class="form-section">
+        <label class="section-label">
+          <ion-icon name="car"></ion-icon>
+          Tipo de vehículo
+        </label>
+        <select [(ngModel)]="selectedVehicle" name="vehicle" class="form-select">
+          <option value="">Selecciona tu vehículo</option>
+          <option *ngFor="let vehicle of vehicles" [value]="vehicle.id">
+            {{ vehicle.name }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Observaciones -->
+      <div class="form-section">
+        <label class="section-label">Observaciones (opcional)</label>
+        <textarea 
+          [(ngModel)]="observations" 
+          name="observations"
+          class="form-textarea"
+          placeholder="Especificaciones adicionales, problemas con el vehículo, etc."
+          rows="4"
+        ></textarea>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="cancelCita()">
+          Cancelar
+        </button>
+        <button 
+          type="submit" 
+          class="btn-confirm"
+          [disabled]="!selectedService || !selectedDate || !selectedTime || !selectedVehicle"
+        >
+          Confirmar cita
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Menú inferior -->
+  <div class="footer-nav">
+    <button class="nav-item">
+      <ion-icon name="home"></ion-icon>
+      <span>Inicio</span>
+    </button>
+    <button class="nav-item active">
+      <ion-icon name="calendar"></ion-icon>
+      <span>Horarios</span>
+    </button>
+    <button class="nav-item">
+      <ion-icon name="document"></ion-icon>
+      <span>Pagos</span>
+    </button>
+    <button class="nav-item">
+      <ion-icon name="person-circle"></ion-icon>
+      <span>Perfil</span>
+    </button>
+  </div>
+</ion-content>

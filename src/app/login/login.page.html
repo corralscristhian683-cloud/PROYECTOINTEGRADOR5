@@ -1,0 +1,53 @@
+<ion-content [fullscreen]="true">
+  <div class="login-container">
+    <div class="login-header">
+      <div class="icon-circle">
+        <ion-icon name="car"></ion-icon>
+      </div>
+    </div>
+
+    <div class="login-content">
+      <h1 class="app-title">AutoCleanPro</h1>
+      <p class="app-subtitle">Gestión profesional de lavado automotriz</p>
+
+      <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-wrapper">
+            <ion-icon name="mail"></ion-icon>
+            <input 
+              type="email" 
+              placeholder="tu@email.com" 
+              [(ngModel)]="email"
+              name="email"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Contraseña</label>
+          <div class="input-wrapper">
+            <ion-icon name="lock-closed"></ion-icon>
+            <input 
+              type="password" 
+              placeholder="••••••••" 
+              [(ngModel)]="password"
+              name="password"
+              required
+            >
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login" [disabled]="!loginForm.valid">
+          Ingresar
+        </button>
+      </form>
+
+      <div class="signup-link">
+        <span>¿No tienes cuenta? </span>
+        <a href="#" (click)="onSignup($event)">Registrarse</a>
+      </div>
+    </div>
+  </div>
+</ion-content>

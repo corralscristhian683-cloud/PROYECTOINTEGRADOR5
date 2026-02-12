@@ -1,0 +1,421 @@
+ion-content {
+  --background: #f5f7fa;
+}
+
+.admin-users-container {
+  padding: 20px;
+  padding-bottom: 40px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    flex: 1;
+    text-align: center;
+  }
+
+  .btn-back,
+  .btn-add {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    ion-icon {
+      font-size: 16px;
+    }
+  }
+}
+
+.create-form-section {
+  margin-bottom: 30px;
+
+  .form-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+    h2 {
+      margin: 0 0 25px 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #2d3748;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: #4a5568;
+        margin-bottom: 8px;
+      }
+
+      .input-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        background: #f7fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 0 12px;
+        transition: border-color 0.3s ease;
+
+        &:focus-within {
+          border-color: #667eea;
+          box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        ion-icon {
+          font-size: 18px;
+          color: #718096;
+          margin-right: 10px;
+        }
+
+        ion-input {
+          --padding-start: 0;
+          --padding-end: 0;
+          --color: #000000 !important;
+          color: #000000 !important;
+          --placeholder-color: #718096 !important;
+          flex: 1;
+          font-size: 14px;
+          font-weight: 500;
+        }
+
+        .form-select {
+          flex: 1;
+          border: none;
+          background: transparent;
+          padding: 12px 0;
+          font-size: 14px;
+          color: #000000 !important;
+          outline: none;
+          font-weight: 500;
+
+          option {
+            color: #000000;
+            background: white;
+          }
+        }
+
+        .toggle-password {
+          background: none;
+          border: none;
+          color: #718096;
+          cursor: pointer;
+          padding: 4px;
+          margin-left: 8px;
+
+          ion-icon {
+            font-size: 16px;
+            margin: 0;
+          }
+        }
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+
+      button {
+        flex: 1;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+
+        ion-icon {
+          font-size: 16px;
+        }
+      }
+
+      .btn-cancel {
+        background: #e2e8f0;
+        color: #4a5568;
+
+        &:hover {
+          background: #cbd5e0;
+        }
+      }
+
+      .btn-create {
+        background: #48bb78;
+        color: white;
+
+        &:hover {
+          background: #38a169;
+        }
+      }
+    }
+  }
+}
+
+.admins-section {
+  h2 {
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2d3748;
+  }
+
+  .admins-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .admin-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+
+      &:hover {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+      }
+
+      &.inactive {
+        opacity: 0.6;
+        background: #f7fafc;
+      }
+
+      .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 15px;
+
+        .admin-info {
+          h3 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+          }
+
+          .email {
+            margin: 0 0 3px 0;
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 500;
+          }
+
+          .role {
+            margin: 0;
+            font-size: 13px;
+            color: #48bb78;
+            font-weight: 500;
+          }
+        }
+
+        .admin-status {
+          .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+
+            &.active {
+              background: #c6f6d5;
+              color: #22543d;
+            }
+
+            &.inactive {
+              background: #fed7d7;
+              color: #742a2a;
+            }
+          }
+        }
+      }
+
+      .admin-details {
+        margin-bottom: 15px;
+
+        .detail-item {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 8px;
+          font-size: 13px;
+          color: #4a5568;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+
+          ion-icon {
+            font-size: 14px;
+            color: #718096;
+          }
+        }
+      }
+
+      .admin-actions {
+        display: flex;
+        gap: 10px;
+
+        button {
+          flex: 1;
+          padding: 8px 16px;
+          border: none;
+          border-radius: 6px;
+          font-size: 13px;
+          font-weight: 500;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          transition: all 0.3s ease;
+
+          ion-icon {
+            font-size: 14px;
+          }
+        }
+
+        .btn-toggle {
+          &.activate {
+            background: #48bb78;
+            color: white;
+
+            &:hover {
+              background: #38a169;
+            }
+          }
+
+          &.deactivate {
+            background: #ed8936;
+            color: white;
+
+            &:hover {
+              background: #dd6b20;
+            }
+          }
+        }
+
+        .btn-delete {
+          background: #f56565;
+          color: white;
+
+          &:hover {
+            background: #e53e3e;
+          }
+        }
+      }
+
+      .sa-admin-notice {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 15px;
+        background: #e6fffa;
+        border: 1px solid #81e6d9;
+        border-radius: 6px;
+        color: #234e52;
+        font-size: 13px;
+        font-weight: 500;
+
+        ion-icon {
+          font-size: 16px;
+          color: #38b2ac;
+        }
+      }
+    }
+  }
+
+  .no-admins {
+    text-align: center;
+    padding: 40px 20px;
+    color: #718096;
+
+    ion-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    p {
+      margin: 0;
+      font-size: 16px;
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .admin-users-container {
+    padding: 15px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+
+    h1 {
+      order: -1;
+    }
+
+    .btn-back,
+    .btn-add {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .create-form-section .form-card {
+    padding: 20px 15px;
+  }
+
+  .admin-card .admin-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .admin-actions {
+    flex-direction: column;
+
+    button {
+      padding: 12px;
+    }
+  }
+}

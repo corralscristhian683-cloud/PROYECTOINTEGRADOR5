@@ -1,0 +1,172 @@
+<ion-content [fullscreen]="true">
+  <div class="admin-users-container">
+    <!-- Header -->
+    <div class="page-header">
+      <button class="btn-back" (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+        <span>Volver</span>
+      </button>
+      <h1>Gestión de Administradores</h1>
+      <button class="btn-add" (click)="toggleCreateForm()">
+        <ion-icon name="add"></ion-icon>
+        <span>Nuevo Admin</span>
+      </button>
+    </div>
+
+    <!-- Formulario para crear nuevo administrador -->
+    <div class="create-form-section" *ngIf="showCreateForm">
+      <div class="form-card">
+        <h2>Crear Nuevo Administrador</h2>
+        
+        <div class="form-group">
+          <label>Nombre Completo *</label>
+          <div class="input-container">
+            <ion-icon name="person"></ion-icon>
+            <ion-input 
+              [(ngModel)]="newAdmin.nombreCompleto"
+              placeholder="Ingrese el nombre completo"
+              type="text"
+            ></ion-input>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Identificador de Usuario *</label>
+          <div class="input-container">
+            <ion-icon name="mail"></ion-icon>
+            <ion-input 
+              [(ngModel)]="newAdmin.correoElectronico"
+              placeholder="cristhian o cristhian@correo.com"
+              type="text"
+            ></ion-input>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Rol de Base de Datos *</label>
+          <div class="input-container">
+            <ion-icon name="shield-checkmark"></ion-icon>
+            <select 
+              [(ngModel)]="newAdmin.rolBaseDatos"
+              class="form-select"
+              required
+            >
+              <option value="">Seleccione un rol</option>
+              <option value="db_owner">db_owner - Control total sobre la base de datos</option>
+              <option value="db_datareader">db_datareader - Permiso para leer datos de todas las tablas de usuario</option>
+              <option value="db_datawriter">db_datawriter - Permiso para agregar, eliminar o modificar datos</option>
+              <option value="db_datareader_datawriter">db_datareader + db_datawriter - Lectura y escritura</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Contraseña *</label>
+          <div class="input-container">
+            <ion-icon name="lock-closed"></ion-icon>
+            <ion-input 
+              [(ngModel)]="newAdmin.password"
+              placeholder="Mínimo 6 caracteres"
+              [type]="showPassword ? 'text' : 'password'"
+            ></ion-input>
+            <button class="toggle-password" (click)="togglePasswordVisibility()">
+              <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Confirmar Contraseña *</label>
+          <div class="input-container">
+            <ion-icon name="lock-closed"></ion-icon>
+            <ion-input 
+              [(ngModel)]="newAdmin.confirmPassword"
+              placeholder="Repita la contraseña"
+              [type]="showConfirmPassword ? 'text' : 'password'"
+            ></ion-input>
+            <button class="toggle-password" (click)="toggleConfirmPasswordVisibility()">
+              <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-cancel" (click)="toggleCreateForm()">
+            Cancelar
+          </button>
+          <button class="btn-create" (click)="createAdmin()">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            Crear Administrador
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de administradores -->
+    <div class="admins-section">
+      <h2>Administradores del Sistema</h2>
+      
+      <div class="admins-list" *ngIf="adminUsers.length > 0; else noAdmins">
+        <div 
+          *ngFor="let admin of adminUsers" 
+          class="admin-card"
+          [ngClass]="{'inactive': !admin.activo}"
+        >
+          <div class="admin-header">
+            <div class="admin-info">
+              <h3>{{ admin.nombreCompleto }}</h3>
+              <p class="email">ID: {{ admin.correoElectronico }}</p>
+              <p class="role" *ngIf="admin.rolBaseDatos">Rol: {{ admin.rolBaseDatos }}</p>
+            </div>
+            <div class="admin-status">
+              <span 
+                class="status-badge"
+                [ngClass]="admin.activo ? 'active' : 'inactive'"
+              >
+                {{ admin.activo ? 'Activo' : 'Inactivo' }}
+              </span>
+            </div>
+          </div>
+
+          <div class="admin-details">
+            <div class="detail-item">
+              <ion-icon name="person"></ion-icon>
+              <span>Creado por: {{ admin.creadoPor }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="checkmark-circle"></ion-icon>
+              <span>Creado: {{ formatDate(admin.fechaCreacion) }}</span>
+            </div>
+          </div>
+
+          <div class="admin-actions" *ngIf="admin.id !== 'sa-admin'">
+            <button 
+              class="btn-toggle"
+              [ngClass]="admin.activo ? 'deactivate' : 'activate'"
+              (click)="toggleAdminStatus(admin)"
+            >
+              <ion-icon [name]="admin.activo ? 'close-circle' : 'checkmark-circle'"></ion-icon>
+              {{ admin.activo ? 'Desactivar' : 'Activar' }}
+            </button>
+            <button class="btn-delete" (click)="deleteAdmin(admin)">
+              <ion-icon name="close-circle"></ion-icon>
+              Eliminar
+            </button>
+          </div>
+
+          <div class="sa-admin-notice" *ngIf="admin.id === 'sa-admin'">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            <span>Administrador Principal del Sistema</span>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noAdmins>
+        <div class="no-admins">
+          <ion-icon name="person"></ion-icon>
+          <p>No hay administradores registrados</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</ion-content>

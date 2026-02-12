@@ -1,0 +1,86 @@
+<ion-content [fullscreen]="true">
+  <div class="payments-container">
+    <!-- Header -->
+    <div class="payments-header">
+      <h1>Mis pagos</h1>
+      <p>Consulta el historial de pagos</p>
+    </div>
+
+    <!-- Total Pagado -->
+    <div class="total-card">
+      <div class="total-content">
+        <div class="total-icon">
+          <ion-icon name="card"></ion-icon>
+        </div>
+        <div class="total-info">
+          <span class="total-label">$ Total pagado</span>
+          <h2 class="total-amount">{{ totalPaid }}</h2>
+          <p class="total-count">{{ paymentCount }} pagos registrados</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Historial de pagos -->
+    <div class="payments-section">
+      <h3 class="section-title">Historial de pagos</h3>
+
+      <div class="payments-list">
+        <div 
+          *ngFor="let payment of allPayments; let i = index"
+          class="payment-card"
+          [ngClass]="'status-' + payment.status"
+        >
+          <!-- Encabezado con estado -->
+          <div class="payment-header">
+            <div class="user-info">
+              <h3>{{ payment.userName }}</h3>
+              <p class="service-name">{{ payment.service }}</p>
+            </div>
+            <span [ngClass]="'status-badge status-' + payment.status">
+              <ion-icon [name]="getStatusIcon(payment.status)"></ion-icon>
+              {{ payment.status | uppercase }}
+            </span>
+          </div>
+
+          <!-- Detalles de pago -->
+          <div class="payment-details">
+            <div class="detail-item">
+              <ion-icon name="calendar"></ion-icon>
+              <span>{{ formatDate(payment.date) }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="card"></ion-icon>
+              <span>{{ payment.paymentMethod }}</span>
+            </div>
+          </div>
+
+          <!-- Monto -->
+          <div class="payment-amount">
+            <span class="label">Monto</span>
+            <span class="amount" [style.color]="getStatusColor(payment.status)">{{ payment.amount }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menú inferior -->
+  <div class="footer-nav">
+    <button class="nav-item" (click)="navigateToHome()">
+      <ion-icon name="home"></ion-icon>
+      <span>Inicio</span>
+    </button>
+    <button class="nav-item">
+      <ion-icon name="time"></ion-icon>
+      <span>Horarios</span>
+    </button>
+    <button class="nav-item active">
+      <ion-icon name="document"></ion-icon>
+      <span>Pagos</span>
+    </button>
+    <button class="nav-item">
+      <ion-icon name="person-circle"></ion-icon>
+      <span>Perfil</span>
+    </button>
+  </div>
+</ion-content>

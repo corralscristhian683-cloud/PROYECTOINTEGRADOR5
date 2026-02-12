@@ -1,0 +1,161 @@
+<ion-content [fullscreen]="true">
+  <!-- Header del perfil -->
+  <div class="profile-header">
+    <div class="profile-photo-container">
+      <img 
+        *ngIf="profilePhoto" 
+        [src]="profilePhoto" 
+        alt="Foto de perfil" 
+        class="profile-photo-large"
+      >
+      <div 
+        *ngIf="!profilePhoto" 
+        class="profile-placeholder-large"
+      >
+        <ion-icon name="person"></ion-icon>
+      </div>
+      <button class="photo-edit-btn" (click)="changeProfilePhoto()">
+        <ion-icon name="camera"></ion-icon>
+      </button>
+    </div>
+    <h1>{{ userInfo.name }}</h1>
+    <p>{{ userInfo.email }}</p>
+  </div>
+
+  <!-- Información del perfil -->
+  <div class="profile-content">
+    <!-- Indicador de carga -->
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>Cargando información del perfil...</p>
+    </div>
+
+    <div *ngIf="!isLoading">
+      <div class="section-header">
+        <h2>Información Personal</h2>
+        <button class="edit-btn" (click)="toggleEdit()" [disabled]="isLoading">
+          <ion-icon [name]="isEditing ? 'save' : 'pencil'"></ion-icon>
+          {{ isEditing ? 'Guardar' : 'Editar' }}
+        </button>
+      </div>
+
+    <div class="info-section">
+      <div class="info-item">
+        <ion-icon name="person" class="info-icon"></ion-icon>
+        <div class="info-content">
+          <label>Nombre completo</label>
+          <ion-input 
+            *ngIf="isEditing" 
+            [(ngModel)]="userInfo.name"
+            placeholder="Ingresa tu nombre"
+          ></ion-input>
+          <span *ngIf="!isEditing">{{ userInfo.name }}</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <ion-icon name="mail" class="info-icon"></ion-icon>
+        <div class="info-content">
+          <label>Correo electrónico</label>
+          <ion-input 
+            *ngIf="isEditing" 
+            [(ngModel)]="userInfo.email"
+            type="email"
+            placeholder="correo@ejemplo.com"
+          ></ion-input>
+          <span *ngIf="!isEditing">{{ userInfo.email }}</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <ion-icon name="call" class="info-icon"></ion-icon>
+        <div class="info-content">
+          <label>Teléfono</label>
+          <ion-input 
+            *ngIf="isEditing" 
+            [(ngModel)]="userInfo.phone"
+            type="tel"
+            placeholder="+57 300 123 4567"
+          ></ion-input>
+          <span *ngIf="!isEditing">{{ userInfo.phone }}</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <ion-icon name="location" class="info-icon"></ion-icon>
+        <div class="info-content">
+          <label>Dirección</label>
+          <ion-input 
+            *ngIf="isEditing" 
+            [(ngModel)]="userInfo.address"
+            placeholder="Calle 123 #45-67"
+          ></ion-input>
+          <span *ngIf="!isEditing">{{ userInfo.address }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>Información del Vehículo</h2>
+    </div>
+
+    <div class="info-section">
+      <div class="info-item">
+        <ion-icon name="car" class="info-icon"></ion-icon>
+        <div class="info-content">
+          <label>Modelo del vehículo</label>
+          <ion-input 
+            *ngIf="isEditing" 
+            [(ngModel)]="userInfo.carModel"
+            placeholder="Toyota Corolla 2020"
+          ></ion-input>
+          <span *ngIf="!isEditing">{{ userInfo.carModel }}</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <ion-icon name="car" class="info-icon"></ion-icon>
+        <div class="info-content">
+          <label>Placa</label>
+          <ion-input 
+            *ngIf="isEditing" 
+            [(ngModel)]="userInfo.carPlate"
+            placeholder="ABC-123"
+          ></ion-input>
+          <span *ngIf="!isEditing">{{ userInfo.carPlate }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón de cerrar sesión -->
+    <div class="logout-section">
+      <button class="logout-btn" (click)="logout()">
+        <ion-icon name="log-out"></ion-icon>
+        Cerrar Sesión
+      </button>
+    </div>
+    </div> <!-- Cierre del div *ngIf="!isLoading" -->
+  </div>
+
+  <!-- Footer con navegación -->
+  <div class="footer-nav">
+    <button 
+      *ngFor="let navItem of navItems"
+      [class.active]="navItem.active"
+      (click)="navigateTo(navItem)"
+      class="nav-item"
+    >
+      <ion-icon [name]="navItem.icon"></ion-icon>
+      <span>{{ navItem.label }}</span>
+    </button>
+  </div>
+</ion-content>
+
+<!-- Input hidden para foto -->
+<input 
+  #fileInput 
+  type="file" 
+  accept="image/*" 
+  (change)="onPhotoSelected($event)" 
+  style="display: none"
+/>

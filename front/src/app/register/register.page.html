@@ -1,0 +1,128 @@
+<ion-content [fullscreen]="true">
+  <div class="register-container">
+    <!-- Header con botón de volver -->
+    <div class="register-header">
+      <button class="btn-back" (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+        <span>Volver</span>
+      </button>
+      <div class="icon-circle">
+        <ion-icon name="person"></ion-icon>
+      </div>
+    </div>
+
+    <div class="register-content">
+      <h1 class="page-title">Crear Cuenta</h1>
+      <p class="page-subtitle">Regístrate para acceder a nuestros servicios</p>
+
+      <form (ngSubmit)="onRegister()" #registerForm="ngForm">
+        <!-- Nombre Completo -->
+        <div class="form-group">
+          <label>Nombre Completo *</label>
+          <div class="input-wrapper">
+            <ion-icon name="person"></ion-icon>
+            <ion-input 
+              [(ngModel)]="userData.nombreCompleto"
+              name="nombreCompleto"
+              placeholder="Ingrese su nombre completo"
+              type="text"
+              required
+            ></ion-input>
+          </div>
+        </div>
+
+        <!-- Correo Electrónico -->
+        <div class="form-group">
+          <label>Correo Electrónico *</label>
+          <div class="input-wrapper">
+            <ion-icon name="mail"></ion-icon>
+            <ion-input 
+              [(ngModel)]="userData.correoElectronico"
+              name="correoElectronico"
+              placeholder="tu@email.com"
+              type="email"
+              required
+            ></ion-input>
+          </div>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="form-group">
+          <label>Teléfono</label>
+          <div class="input-wrapper">
+            <ion-icon name="call"></ion-icon>
+            <ion-input 
+              [(ngModel)]="userData.telefono"
+              name="telefono"
+              placeholder="Número de teléfono (opcional)"
+              type="tel"
+            ></ion-input>
+          </div>
+        </div>
+
+        <!-- Dirección -->
+        <div class="form-group">
+          <label>Dirección</label>
+          <div class="input-wrapper">
+            <ion-icon name="location"></ion-icon>
+            <ion-input 
+              [(ngModel)]="userData.direccion"
+              name="direccion"
+              placeholder="Dirección (opcional)"
+              type="text"
+            ></ion-input>
+          </div>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="form-group">
+          <label>Contraseña *</label>
+          <div class="input-wrapper">
+            <ion-icon name="lock-closed"></ion-icon>
+            <ion-input 
+              [(ngModel)]="userData.password"
+              name="password"
+              placeholder="Mínimo 6 caracteres"
+              [type]="showPassword ? 'text' : 'password'"
+              required
+            ></ion-input>
+            <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+              <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirmar Contraseña -->
+        <div class="form-group">
+          <label>Confirmar Contraseña *</label>
+          <div class="input-wrapper">
+            <ion-icon name="lock-closed"></ion-icon>
+            <ion-input 
+              [(ngModel)]="userData.confirmPassword"
+              name="confirmPassword"
+              placeholder="Repita la contraseña"
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              required
+            ></ion-input>
+            <button type="button" class="toggle-password" (click)="toggleConfirmPasswordVisibility()">
+              <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Botón de registro -->
+        <button type="submit" class="btn-register" [disabled]="!registerForm.valid || isLoading">
+          <ion-icon name="checkmark-circle" *ngIf="!isLoading"></ion-icon>
+          <span *ngIf="!isLoading">Registrarse</span>
+          <span *ngIf="isLoading">Registrando...</span>
+        </button>
+      </form>
+
+      <!-- Enlace para volver al login -->
+      <div class="login-link">
+        <span>¿Ya tienes cuenta? </span>
+        <a href="#" (click)="goBack()">Iniciar Sesión</a>
+      </div>
+    </div>
+  </div>
+</ion-content>

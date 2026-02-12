@@ -1,0 +1,414 @@
+ion-content {
+  --padding-top: 0;
+  --padding-bottom: 80px;
+  --background: linear-gradient(180deg, #f8f9fc 0%, #f0f4f8 100%);
+}
+
+.payments-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+// Header
+.payments-header {
+  background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+  color: white;
+  padding: 24px 20px;
+  animation: slideDown 0.6s ease-out;
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+  }
+}
+
+// Total Card
+.total-card {
+  margin: 20px;
+  background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0, 102, 204, 0.25);
+  animation: slideInUp 0.6s ease-out 0.1s backwards;
+}
+
+.total-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.total-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.total-info {
+  color: white;
+  flex: 1;
+
+  .total-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .total-amount {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .total-count {
+    font-size: 13px;
+    opacity: 0.85;
+    margin: 0;
+  }
+}
+
+// Payments Section
+.payments-section {
+  flex: 1;
+  padding: 0 20px 20px;
+  animation: fadeInUp 0.6s ease-out 0.2s backwards;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 16px;
+}
+
+.payments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.payment-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #10b981;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: fadeInUp 0.6s ease-out backwards;
+
+  &:nth-child(1) { animation-delay: 0.25s; }
+  &:nth-child(2) { animation-delay: 0.3s; }
+  &:nth-child(3) { animation-delay: 0.35s; }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 102, 204, 0.1);
+  }
+
+  &.status-pendiente {
+    border-left-color: #f59e0b;
+
+    .status-badge {
+      background: rgba(245, 158, 11, 0.1);
+      color: #f59e0b;
+    }
+  }
+
+  &.status-rechazado {
+    border-left-color: #ef4444;
+
+    .status-badge {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+    }
+  }
+}
+
+.payment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.user-info {
+  flex: 1;
+
+  h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 3px;
+  }
+
+  .service-name {
+    font-size: 13px;
+    color: #999;
+    margin: 0;
+  }
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+
+  ion-icon {
+    font-size: 14px;
+  }
+}
+
+.payment-details {
+  display: flex;
+  gap: 16px;
+  margin: 12px 0;
+  padding: 10px 0;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #666;
+
+  ion-icon {
+    font-size: 16px;
+    color: #0066cc;
+    flex-shrink: 0;
+  }
+
+  span {
+    font-weight: 500;
+  }
+}
+
+.payment-amount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+
+  .label {
+    font-size: 12px;
+    color: #999;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .amount {
+    font-size: 18px;
+    font-weight: 700;
+    color: #10b981;
+  }
+}
+
+// Footer Navigation
+.footer-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: white;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 100;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.nav-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #999;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 8px;
+  position: relative;
+
+  ion-icon {
+    font-size: 24px;
+    transition: transform 0.25s ease;
+  }
+
+  span {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  &.active {
+    color: #0066cc;
+
+    ion-icon {
+      animation: elasticBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 25%;
+      right: 25%;
+      height: 3px;
+      background: #0066cc;
+      border-radius: 2px;
+      animation: slideInHorizontal 0.3s ease-out;
+    }
+  }
+
+  &:hover:not(.active) {
+    color: #0066cc;
+    opacity: 0.8;
+
+    ion-icon {
+      transform: scale(1.1);
+    }
+  }
+}
+
+// Animaciones
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes elasticBounce {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.15);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  75% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInHorizontal {
+  from {
+    width: 0;
+  }
+  to {
+    width: 50%;
+  }
+}
+
+// Responsive
+@media (max-width: 480px) {
+  .payments-header {
+    padding: 16px;
+
+    h1 {
+      font-size: 24px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .total-card {
+    margin: 16px;
+    padding: 16px;
+  }
+
+  .total-info .total-amount {
+    font-size: 28px;
+  }
+
+  .payments-section {
+    padding: 0 16px 16px;
+  }
+
+  .section-title {
+    font-size: 16px;
+  }
+
+  .payment-card {
+    padding: 14px;
+  }
+
+  .payment-details {
+    gap: 12px;
+  }
+
+  .detail-item {
+    font-size: 12px;
+  }
+}
